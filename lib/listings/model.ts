@@ -4,8 +4,11 @@ import {
   type ArticleSlot,
   type ArticleTheme,
 } from "@/lib/article-schema";
-import { formatCalendarDate, isIsoDate, jstDate } from "@/lib/kuro/dates";
 import { themeLabel } from "@/lib/articles/public";
+import { slotClock } from "@/lib/articles/slot-clock";
+import { formatCalendarDate, isIsoDate, jstDate } from "@/lib/kuro/dates";
+
+export { slotClock };
 
 /** トップのテーマ欄とナビの順。パスは /sports から。 */
 export const LISTING_THEMES = ["sports", "fukuoka", "it", "gadget", "f1"] as const satisfies readonly ArticleTheme[];
@@ -14,13 +17,6 @@ export const HOME_THEME_LIMIT = 5;
 export const THEME_PAGE_SIZE = 10;
 
 export const SKIPPED_SLOT_LABEL = "この枠は見送りました";
-
-const SLOT_CLOCK: Record<ArticleSlot, string> = {
-  "07": "7時",
-  "12": "12時",
-  "17": "17時",
-  "20": "20時",
-};
 
 export type ListingArticle = {
   slug: string;
@@ -113,10 +109,6 @@ const emptyDirectory: ListingDirectory = {
     return { articles: [], total: 0 };
   },
 };
-
-export function slotClock(slot: ArticleSlot): string {
-  return SLOT_CLOCK[slot];
-}
 
 export function scheduledSlotLabel(slot: ArticleSlot): string {
   return `${slotClock(slot)}公開予定`;
