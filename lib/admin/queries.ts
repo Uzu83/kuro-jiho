@@ -1,6 +1,7 @@
 import "server-only";
 
 import { ARTICLE_SLOTS, ARTICLE_STATUSES, ARTICLE_THEMES } from "@/lib/article-schema";
+import { slotClock } from "@/lib/articles/slot-clock";
 import { isoDate } from "@/lib/kuro/store";
 import { createClient } from "@/lib/supabase/server";
 import { createServiceClient } from "@/lib/supabase/service";
@@ -29,13 +30,6 @@ export type AdminSlotItem = {
   label: string;
   title: string | null;
   slug: string | null;
-};
-
-const SLOT_CLOCK: Record<string, string> = {
-  "07": "7:00",
-  "12": "12:00",
-  "17": "17:00",
-  "20": "20:00",
 };
 
 function one(value: string | string[] | undefined): string {
@@ -78,7 +72,7 @@ export function buildAdminSlots(input: {
     if (article) {
       return {
         slot,
-        timeLabel: SLOT_CLOCK[slot] ?? slot,
+        timeLabel: slotClock(slot),
         label: statusLabel(article.status),
         title: article.title,
         slug: article.slug,
@@ -88,7 +82,7 @@ export function buildAdminSlots(input: {
     if (input.skips.some((skip) => skip.slot === slot)) {
       return {
         slot,
-        timeLabel: SLOT_CLOCK[slot] ?? slot,
+        timeLabel: slotClock(slot),
         label: "この枠は見送りました",
         title: null,
         slug: null,
@@ -97,7 +91,7 @@ export function buildAdminSlots(input: {
 
     return {
       slot,
-      timeLabel: SLOT_CLOCK[slot] ?? slot,
+      timeLabel: slotClock(slot),
       label: "まだありません",
       title: null,
       slug: null,

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { InfoPage } from "@/app/site/info-page";
+import { ARTICLE_SLOTS } from "@/lib/article-schema";
+import { slotClock } from "@/lib/articles/slot-clock";
 import { OPERATOR } from "@/lib/site/operator";
 
 export function AboutDocument() {
@@ -28,7 +30,7 @@ export function AboutDocument() {
           </li>
           <li>
             <h3>公開</h3>
-            <p>日本時間の7:00、12:00、17:00、20:00に、1つの枠へ1本を公開します。</p>
+            <p>日本時間の{ARTICLE_SLOTS.map((slot) => slotClock(slot)).join("、")}に、1つの枠へ1本を公開します。</p>
           </li>
           <li>
             <h3>訂正</h3>
