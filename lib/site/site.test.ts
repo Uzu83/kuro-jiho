@@ -111,7 +111,7 @@ function publicArticle(): PublicArticle {
     slot: "07",
     themeLabel: "福岡市",
     publishedAt: "2026-12-01T07:00:00+09:00",
-    publishedLabel: "2026年12月1日 7:00（日本時間）",
+    publishedLabel: "2026年12月1日 7時",
     updatedAt: "2026-12-01T07:00:00+09:00",
     updatedLabel: "2026年12月1日 7:00（日本時間）",
     summary: ["一行", "二行", "三行"],

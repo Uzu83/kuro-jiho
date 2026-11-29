@@ -1,4 +1,5 @@
 import { ARTICLE_SLUG_PATTERN, ARTICLE_THEMES, type ArticleTheme } from "@/lib/article-schema";
+import { formatPublishedSlotLabel } from "@/lib/articles/slot-clock";
 import { renderMarkdown } from "@/lib/markdown/render";
 
 const TOKYO = "Asia/Tokyo";
@@ -424,7 +425,7 @@ export async function toPublicArticle(input: {
 
   const title = cleanText(row.title);
   const summary = parseSummary(row.summary);
-  const publishedLabel = row.published_at ? formatJst(row.published_at) : null;
+  const publishedLabel = row.published_at ? formatPublishedSlotLabel(row.published_at, row.slot) : null;
   const publishedAt = row.published_at ? instant(row.published_at) : null;
   const updatedLabel = formatJst(row.updated_at);
   const updatedAt = instant(row.updated_at);

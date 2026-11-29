@@ -6,6 +6,7 @@ import {
   renderArticleBody,
   themeLabel,
 } from "@/lib/articles/public";
+import { formatPublishedSlotLabel } from "@/lib/articles/slot-clock";
 
 function lines(summary: readonly string[]): [string, string, string] {
   return [summary[0] ?? "", summary[1] ?? "", summary[2] ?? ""];
@@ -26,6 +27,8 @@ export async function buildArticlePreview(input: {
   const sourceIds = new Set(sources.map((source) => source.id));
   const verification = parseVerification(input.verification, sourceIds);
   const nowIso = input.now.toISOString();
+  const slot = /^\d{4}-\d{2}-\d{2}-(07|12|17|20)-/.exec(input.slug)?.[1] ?? "";
+  const publishedLabel = formatPublishedSlotLabel(nowIso, slot) ?? formatJst(nowIso) ?? "プレビュー";
   const label = formatJst(nowIso) ?? "プレビュー";
   let bodyHtml = "";
   try {
@@ -39,8 +42,6 @@ export async function buildArticlePreview(input: {
 
   const summary = lines(input.summary);
 
-  const slot = /^\d{4}-\d{2}-\d{2}-(07|12|17|20)-/.exec(input.slug)?.[1] ?? "";
-
   return {
     slug: input.slug,
     title: input.title.trim().length > 0 ? input.title.trim() : "（無題）",
@@ -48,7 +49,7 @@ export async function buildArticlePreview(input: {
     slot,
     themeLabel: themeLabel(input.theme),
     publishedAt: nowIso,
-    publishedLabel: label,
+    publishedLabel,
     updatedAt: nowIso,
     updatedLabel: label,
     summary,
