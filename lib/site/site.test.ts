@@ -8,7 +8,9 @@ import { ArticleDocument } from "@/app/articles/[slug]/article-document";
 import { CorrectionsDocument } from "@/app/corrections/document";
 import { HomeView } from "@/app/listings/views";
 import { PolicyDocument } from "@/app/policy/document";
+import { ARTICLE_SLOTS } from "@/lib/article-schema";
 import { correctionReportHref, type PublicArticle } from "@/lib/articles/public";
+import { slotClock } from "@/lib/articles/slot-clock";
 import { CORRECTION_PAGE_SIZE, createCorrectionDirectory } from "@/lib/corrections/directory";
 import {
   readCorrectionList,
@@ -148,6 +150,10 @@ describe("about and policy", () => {
     expect(html).toContain('href="/corrections"');
     expect(html).toContain('aria-current="page"');
     expect(html).toContain('href="/feed.xml"');
+    expect(text).toContain(
+      `日本時間の${ARTICLE_SLOTS.map((slot) => slotClock(slot)).join("、")}に、1つの枠へ1本を公開します。`,
+    );
+    expect(text).not.toContain("7:00");
   });
 
   it("states the source rules, trademark notice, CC BY 4.0, and cookieless analytics", () => {

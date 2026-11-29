@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { ARTICLE_TEXT_LIMITS } from "@/lib/article-schema";
+import { ARTICLE_SLOTS, ARTICLE_TEXT_LIMITS } from "@/lib/article-schema";
+import { slotClock } from "@/lib/articles/slot-clock";
 import {
   authorizeAdminAction,
   decideProxyAccess,
@@ -600,6 +601,7 @@ describe("admin revisions and slots", () => {
       "まだありません",
       "まだありません",
     ]);
+    expect(slots.map((slot) => slot.timeLabel)).toEqual(ARTICLE_SLOTS.map((slot) => slotClock(slot)));
   });
 });
 
