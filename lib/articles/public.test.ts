@@ -15,6 +15,7 @@ import {
   type PublishedArticleRow,
   type RelatedRow,
 } from "@/lib/articles/public";
+import { formatPublishedSlotLabel, slotClock } from "@/lib/articles/slot-clock";
 import { readPublishedArticle, type ArticleDirectory } from "@/lib/articles/read";
 import { ARTICLE_PAGE_REVALIDATE_SECONDS, tryCreateAnonServerClient } from "@/lib/supabase/anon";
 
@@ -146,6 +147,20 @@ describe("formatJst", () => {
   });
 });
 
+describe("formatPublishedSlotLabel", () => {
+  it("uses the same slot clock as the home page and keeps the calendar date", () => {
+    expect(slotClock("07")).toBe("7時");
+    expect(formatPublishedSlotLabel("2026-11-30T22:00:00.000Z", "07")).toBe("2026年12月1日 7時");
+    expect(formatPublishedSlotLabel("2026-12-01T07:05:00+09:00", "07")).toBe(
+      `2026年12月1日 ${slotClock("07")}`,
+    );
+    expect(formatPublishedSlotLabel("2026-12-01T08:00:00+09:00", "12")).toBe("2026年12月1日 12時");
+    expect(formatPublishedSlotLabel("2026-12-01T20:00:00+09:00", "20")).toBe("2026年12月1日 20時");
+    expect(formatPublishedSlotLabel("2026-12-01T07:00:00+09:00", "99")).toBeNull();
+    expect(formatPublishedSlotLabel("not-a-date", "07")).toBeNull();
+  });
+});
+
 describe("article page", () => {
   it("shows the AI label, sources, verification, and correction history", async () => {
     const { html, article } = await htmlFor(row());
@@ -158,7 +173,7 @@ describe("article page", () => {
     expect(text.indexOf("福岡市")).toBeLessThan(text.indexOf("福岡市が告示を公開"));
     expect(html.indexOf("article-ai")).toBeLessThan(html.indexOf("3行要約"));
     expect(html.indexOf("3行要約")).toBeLessThan(html.indexOf("article-body"));
-    expect(text).toContain("公開 2026年12月1日 7:00（日本時間）");
+    expect(text).toContain("公開 2026年12月1日 7時");
     expect(text).toContain("更新 2026年12月2日 9:30（日本時間）");
     expect(text).toContain("告示が出た");
     expect(text).toContain("対象は市内");
